@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+    <div class="flex min-h-screen">
+
+        <aside class="w-64 bg-blue-800 text-white p-5 space-y-6">
+            <h2 class="text-2xl font-semibold">Admin Panel</h2>
+
+            <nav class="space-y-4">
+                <a href="#" class="block hover:text-gray-300">Dashboard</a>
+                <a href="{% url 'student_in'%}" class="block hover:text-gray-300">Students</a>
+                <a href="{% url 'teacher_in'%}" class="block hover:text-gray-300">Teachers</a>
+                <a href="{% url 'course_in' %}" class="block hover:text-gray-300">Courses</a>
+            </nav>
+        </aside>
+
+    
+        <main class="flex-1 p-8">
+
+        
+            <h1 class="text-3xl font-bold mb-6">Dashboard</h1>
+
+        
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow">
+                    <h3 class="text-lg font-medium">Total Students</h3>
+                    <p class="text-3xl font-bold mt-2">{{ total_students }}</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow">
+                    <h3 class="text-lg font-medium">Total Teachers</h3>
+                    <p class="text-3xl font-bold mt-2">{{ total_teachers }}</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow">
+                    <h3 class="text-lg font-medium">Total Courses</h3>
+                    <p class="text-3xl font-bold mt-2">{{ total_courses }}</p>
+                </div>
+            </div>
+
+            <section id="students" class="mb-10">
+                <h2 class="text-2xl font-semibold mb-4">Students</h2>
+                
+                <table class="w-full bg-white rounded-lg overflow-hidden shadow">
+                    <thead class="bg-gray-200">
+                        <tr>
+                            <th class="p-3 text-left">#</th>
+                            <th class="p-3 text-left">Username</th>
+                            <th class="p-3 text-left">Email</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for student in students %}
+                        <tr class="border-b">
+                            <td class="p-3">{{ forloop.counter }}</td>
+                            <td class="p-3">{{ student.user.username }}</td>
+                            <td class="p-3">{{ student.user.email }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="teachers" class="mb-10">
+                <h2 class="text-2xl font-semibold mb-4">Teachers</h2>
+
+                <table class="w-full bg-white rounded-lg overflow-hidden shadow">
+                    <thead class="bg-gray-200">
+                        <tr>
+                            <th class="p-3 text-left">#</th>
+                            <th class="p-3 text-left">Username</th>
+                            <th class="p-3 text-left">Email</th>
+                            <th class="p-3 text-left">Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for teacher in teachers %}
+                        <tr class="border-b">
+                            <td class="p-3">{{ forloop.counter }}</td>
+                            <td class="p-3">{{ teacher.user.username }}</td>
+                            <td class="p-3">{{ teacher.contact_email }}</td>
+                            <td class="p-3 font-semibold
+                                {% if teacher.is_active %}
+                                    text-green-600
+                                {% else %}
+                                    text-red-500
+                                {% endif %}
+                            ">
+                                {% if teacher.is_blocked %} Active {% else %} Inactive {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="courses" class="mb-10">
+                <h2 class="text-2xl font-semibold mb-4">Courses</h2>
+
+                <table class="w-full bg-white rounded-lg overflow-hidden shadow">
+                    <thead class="bg-gray-200">
+                        <tr>
+                            <th class="p-3 text-left">#</th>
+                            <th class="p-3 text-left">Title</th>
+                            <th class="p-3 text-left">Category</th>
+                            <th class="p-3 text-left">Price</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for course in courses %}
+                        <tr class="border-b">
+                            <td class="p-3">{{ forloop.counter }}</td>
+                            <td class="p-3">{{ course.Tittle }}</td>
+                            <td class="p-3">{{ course.category }}</td>
+                            <td class="p-3">₹{{ course.Price }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="status">
+                <h2 class="text-2xl font-semibold mb-4">Status Overview</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow">
+                        <h3 class="text-xl font-semibold">Teacher Status</h3>
+                        <p class="text-gray-600 mt-2">Active Teachers: {{ active_teachers }}</p>
+                        <p class="text-gray-600">Inactive Teachers: {{ inactive_teachers }}</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow">
+                        <h3 class="text-xl font-semibold">Course Status</h3>
+                        <p class="text-gray-600 mt-2">Total Courses: {{ total_courses }}</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</body>
+</html>

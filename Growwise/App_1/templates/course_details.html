@@ -1,0 +1,114 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ course.Tittle }} | GrowWise</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-gray-100 font-[Poppins]">
+
+    <div class="container mx-auto px-4 md:px-10 lg:px-20 pt-8">
+        <a href="{% url 'course_view' %}" class="text-blue-600 hover:text-blue-800 transition duration-300 flex items-center group">
+            <i class="fas fa-arrow-left mr-2 group-hover:-translate-x-1 transition"></i>
+            Back to All Courses
+        </a>
+    </div>
+
+    <main class="container mx-auto px-4 md:px-10 lg:px-20 mt-4 pb-16">
+        
+        <header class="bg-white p-6 md:p-10 rounded-xl shadow-lg border-t-4 border-blue-600 mb-8">
+            <p class="text-sm font-medium text-blue-600 uppercase tracking-wider mb-2">{{ course.category }}</p>
+            <h1 class="text-3xl md:text-5xl font-extrabold text-gray-900 mb-4 leading-tight">{{ course.Tittle }}</h1>
+            <p class="text-lg text-gray-600 max-w-3xl">Dive deep into the curriculum and start your learning journey today with **GrowWise**.</p>
+        </header>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+            
+            <section class="lg:w-2/3 space-y-8">
+                
+                {% if course.Thumbnail %}
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <img src="{{ course.Thumbnail.url }}" alt="{{ course.Tittle }}" 
+                        class="w-full h-64 md:h-96 object-cover object-center">
+                </div>
+                {% else %}
+                <div class="bg-gray-200 h-64 md:h-96 flex items-center justify-center rounded-xl shadow-lg">
+                    <p class="text-gray-500 text-xl"><i class="fas fa-book-open mr-2"></i> Course Thumbnail Unavailable</p>
+                </div>
+                {% endif %}
+
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">What You Will Learn</h2>
+                    <p class="text-gray-700 leading-relaxed text-justify">
+                        {{ course.Description|default:"No detailed description is available for this course yet. Please check back soon or contact support for more information about the curriculum." }}
+                    </p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">🎬 Course Preview</h2>
+                    <p class="text-gray-700 mb-4">Watch a quick reference video to get a taste of the course content.</p>
+                    <a href="https://www.youtube.com/results?search_query={{ course.Tittle|urlencode }}+course+reference" target="_blank"
+                        class="inline-flex items-center px-6 py-3 bg-red-600 text-white font-medium rounded-lg hover:bg-red-700 transition duration-300 transform hover:scale-[1.02]">
+                        <i class="fab fa-youtube mr-3"></i>
+                        Find Course Video on YouTube
+                    </a>
+                </div>
+
+            </section>
+
+            <aside class="lg:w-1/3">
+                <div class="lg:sticky lg:top-8 space-y-8">
+
+                    <div class="bg-white p-8 rounded-xl shadow-2xl border-l-4 border-teal-500">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Course Quick Details</h3>
+                        
+                        <ul class="space-y-4">
+                            <li class="flex items-center text-gray-700">
+                                <i class="fas fa-dollar-sign text-teal-500 w-6 mr-3"></i>
+                                <span class="font-semibold mr-2">Price:</span>
+                                <span class="text-lg font-extrabold text-teal-600">
+                                    ₹{{ course.Price|default:"0.00" }}
+                                </span>
+                            </li>
+                            <li class="flex items-center text-gray-700">
+                                <i class="fas fa-user-tie text-teal-500 w-6 mr-3"></i>
+                                <span class="font-semibold mr-2">Instructor:</span>
+                                <span>John</span>
+                            </li>
+                            <li class="flex items-center text-gray-700">
+                                <i class="fas fa-hourglass-half text-teal-500 w-6 mr-3"></i>
+                                <span class="font-semibold mr-2">Duration:</span>
+                                <span>8 Weeks</span>
+                            </li>
+                            <li class="flex items-center text-gray-700">
+                                <i class="fas fa-chart-bar text-teal-500 w-6 mr-3"></i>
+                                <span class="font-semibold mr-2">Level:</span>
+                                <span>Intermediate</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-blue-600 p-6 rounded-xl shadow-2xl text-center">
+                        <p class="text-white text-xl font-semibold mb-4">Ready to start learning?</p>
+                        <a href="#"
+                            class="block w-full px-6 py-4 bg-yellow-400 text-blue-900 text-xl font-bold rounded-lg shadow-md hover:bg-yellow-300 transition duration-300 transform hover:scale-[1.02] uppercase tracking-wide">
+                            <i class="fas fa-chalkboard-teacher mr-2"></i> Enroll Now
+                        </a>
+                    </div>
+
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <footer class="text-center py-6 mt-12 bg-gray-800 text-gray-400 text-sm">
+        © 2025 GrowWise Learning Platform. All Rights Reserved.
+    </footer>
+
+</body>
+</html>

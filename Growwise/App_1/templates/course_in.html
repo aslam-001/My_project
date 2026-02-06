@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Courses</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-8">
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold">Manage Courses</h1>
+
+    <a href="{% url 'course_add' %}"
+       class="px-4 py-2 bg-green-600 text-white rounded-lg shadow hover:bg-green-700">
+        Add Course
+    </a>
+</div>
+
+
+    <table class="w-full bg-white rounded-lg overflow-hidden shadow">
+        <thead class="bg-gray-200">
+            <tr>
+                <th class="p-3 text-left">#</th>
+                <th class="p-3 text-left">Title</th>
+                <th class="p-3 text-left">Category</th>
+                <th class="p-3 text-left">Price</th>
+                <th class="p-3 text-left">Thumbnail</th>
+                <th class="p-3 text-left">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for course in courses %}
+            <tr class="border-b">
+                <td class="p-3">{{ forloop.counter }}</td>
+                <td class="p-3">{{ course.Tittle }}</td>
+                <td class="p-3">{{ course.category }}</td>
+                <td class="p-3">₹{{ course.Price }}</td>
+
+                <td class="p-3">
+                    {% if course.Thumbnail %}
+                        <img src="{{ course.Thumbnail.url }}" class="h-16 w-24 rounded shadow">
+                    {% else %}
+                        <span class="text-gray-500">No Image</span>
+                    {% endif %}
+                </td>
+
+                <!-- ACTION BUTTONS -->
+                <td class="p-3 flex space-x-3">
+
+                    
+                    <a href="{% url 'course_details' course.id %}"
+                       class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                       Details
+                      
+                    </a>
+
+                    
+                    <a href="{% url 'remove' course.id %}"
+                       class="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700"
+                       onclick="return confirm('Are you sure you want to delete this course?')">
+                        Delete
+                    </a>
+
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

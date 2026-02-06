@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+<!-- TOP NAVIGATION BAR -->
+<nav class="bg-white shadow-md fixed top-0 left-0 w-full z-40">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+        <!-- Logo -->
+        <div class="flex items-center space-x-2">
+            <span class="text-3xl font-bold text-blue-600">GrowWise</span>
+        </div>
+
+        <!-- Menu -->
+        <div class="hidden md:flex space-x-8 text-gray-700 font-medium">
+            <a href="{% url 'course_list' %}" class="hover:text-blue-600 transition">Courses</a>
+            <a href="#" class="hover:text-blue-600 transition">Assignments</a>
+            <a href="#" class="hover:text-blue-600 transition">Progress</a>
+            <a href="#" class="hover:text-blue-600 transition">Messages</a>
+            <a href="#" class="hover:text-blue-600 transition">Settings</a>
+            <a href="{% url 'logout' %}" class="text-red-600 font-semibold hover:text-red-700">
+                Logout
+            </a>
+        </div>
+
+        <div class="flex items-center space-x-3">
+            <img src="{% static 'images/default_profile.png' %}" class="w-10 h-10 rounded-full border">
+            <span class="font-medium text-gray-800">{{ request.user.username }}</span>
+        </div>
+    </div>
+</nav>
+
+<div class="max-w-7xl mx-auto px-6 pt-28 pb-10">
+
+    <h2 class="text-3xl font-bold text-gray-800 mb-6">
+        Hello, {{ request.user.first_name }} 👋
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+
+        <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg transition">
+            <h3 class="text-sm text-gray-500">Total Courses</h3>
+            <p class="text-4xl font-bold text-blue-600 mt-2">06</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg transition">
+            <h3 class="text-sm text-gray-500">Assignments Due</h3>
+            <p class="text-4xl font-bold text-yellow-600 mt-2">03</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg transition">
+            <h3 class="text-sm text-gray-500">Completed Tasks</h3>
+            <p class="text-4xl font-bold text-green-600 mt-2">14</p>
+        </div>
+
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-md mb-10">
+        <h3 class="text-xl font-semibold mb-6 text-gray-800">Your Enrolled Courses</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <div class="p-5 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 shadow hover:shadow-lg transition">
+                <h4 class="text-xl font-semibold text-blue-700">Python Basics</h4>
+                <p class="text-gray-700 mt-2 text-sm">Level: Beginner</p>
+                <button class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                    Continue
+                </button>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-gradient-to-br from-green-50 to-green-100 shadow hover:shadow-lg transition">
+                <h4 class="text-xl font-semibold text-green-700">Web Development</h4>
+                <p class="text-gray-700 mt-2 text-sm">Level: Intermediate</p>
+                <button class="mt-4 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                    Continue
+                </button>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-gradient-to-br from-purple-50 to-purple-100 shadow hover:shadow-lg transition">
+                <h4 class="text-xl font-semibold text-purple-700">Data Science</h4>
+                <p class="text-gray-700 mt-2 text-sm">Level: Advanced</p>
+                <button class="mt-4 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition">
+                    Continue
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-md">
+        <h3 class="text-xl font-semibold mb-6 text-gray-800">Recent Activity</h3>
+
+        <ul class="space-y-4">
+            <li class="p-4 bg-gray-50 border rounded-xl">📘 Completed Lesson 3 of Python Basics</li>
+            <li class="p-4 bg-gray-50 border rounded-xl">📝 Submitted Web Development Assignment</li>
+            <li class="p-4 bg-gray-50 border rounded-xl">📊 Viewed Progress Report</li>
+        </ul>
+    </div>
+
+</div>
+
+</body>
+</html>
